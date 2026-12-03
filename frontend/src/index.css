@@ -109,21 +109,23 @@ time,
   font-feature-settings: "tnum";
 }
 
-/* UI Skills: Large Touch Targets & Micro-Interactions */
-button, input, select, textarea {
-  font-family: inherit;
-  touch-action: manipulation;
-}
+@layer base {
+  /* UI Skills: Large Touch Targets & Micro-Interactions */
+  button, input, select, textarea {
+    font-family: inherit;
+    touch-action: manipulation;
+  }
 
-button {
-  cursor: pointer;
-  border: none;
-  outline: none;
-  transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.14s ease, background-color 0.14s ease;
-}
+  button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.14s ease, background-color 0.14s ease;
+  }
 
-button:active {
-  transform: scale(0.985);
+  button:active {
+    transform: scale(0.985);
+  }
 }
 
 /* UI Skills: Respect Reduced Motion Accessibility */

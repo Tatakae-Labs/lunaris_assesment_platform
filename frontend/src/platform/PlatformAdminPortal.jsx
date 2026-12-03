@@ -13,19 +13,25 @@ import { StatCards } from "@/components/application/dashboard/stat-cards";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { SearchField } from "@/components/base/search-field/search-field";
-import { ThemeToggle } from "@/components/application/theme/theme-toggle";
 import {
   RiAddLine,
   RiBuilding2Line,
+  RiCloseCircleLine,
   RiCoinsFill,
+  RiDashboardLine,
   RiDatabase2Line,
+  RiDeleteBinLine,
   RiFileList3Line,
   RiFlashlightLine,
   RiGroupFill,
   RiLogoutBoxRLine,
+  RiPauseCircleLine,
+  RiPlayCircleLine,
   RiRefreshLine,
+  RiSettings3Line,
   RiShieldCheckLine,
   RiTargetLine,
+  RiTeamLine,
 } from "@remixicon/react";
 
 const SERVICE_DEFINITIONS = [
@@ -939,17 +945,17 @@ export default function PlatformAdminPortal({ onExit, onLogout, currentUser }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
-            <ThemeToggle />
+          <div className="flex items-center gap-2">
             <Button
               type="button"
               variant="secondary"
               size="small"
+              iconOnly
               leadingIcon={RiRefreshLine}
+              aria-label="Refresh"
+              title="Refresh"
               onClick={loadViewData}
-            >
-              Refresh
-            </Button>
+            />
             <Button
               type="button"
               variant="danger"
@@ -1115,62 +1121,79 @@ export default function PlatformAdminPortal({ onExit, onLogout, currentUser }) {
                           </span>
                         </td>
                         <td style={{ padding: "14px 18px", textAlign: "right" }}>
-                          <div style={{ display: "flex", gap: "6px", justifyContent: "flex-end", flexWrap: "wrap" }}>
-                            <button
+                          <div className="flex items-center justify-end gap-1.5 flex-wrap">
+                            <Button
                               type="button"
+                              size="xs"
+                              variant="secondary"
+                              iconOnly
+                              leadingIcon={RiTeamLine}
                               onClick={() => openMembersModal(org)}
-                              style={{ padding: "4px 8px", borderRadius: "4px", fontSize: "11px", fontWeight: "700", background: "#f8fafc", color: "#334155", border: "1px solid #cbd5e1", cursor: "pointer" }}
-                              title="View & manage institution members"
-                            >
-                              Members
-                            </button>
-                            <button
+                              title="Members"
+                              aria-label="Members"
+                            />
+                            <Button
                               type="button"
+                              size="xs"
+                              variant="secondary"
+                              iconOnly
+                              leadingIcon={RiSettings3Line}
                               onClick={() => openServicesModal(org)}
-                              style={{ padding: "4px 8px", borderRadius: "4px", fontSize: "11px", fontWeight: "700", background: "#f0fdf4", color: "#166534", border: "1px solid #bbf7d0", cursor: "pointer" }}
-                            >
-                              Services
-                            </button>
-                            <button
+                              title="Services"
+                              aria-label="Services"
+                            />
+                            <Button
                               type="button"
+                              size="xs"
+                              variant="secondary"
+                              iconOnly
+                              leadingIcon={RiDashboardLine}
                               onClick={() => openSubModal(org)}
-                              style={{ padding: "4px 8px", borderRadius: "4px", fontSize: "11px", fontWeight: "700", background: "#eff6ff", color: "#1d4ed8", border: "1px solid #bfdbfe", cursor: "pointer" }}
-                            >
-                              Quotas
-                            </button>
-                            <button
+                              title="Quotas & Plan"
+                              aria-label="Quotas & Plan"
+                            />
+                            <Button
                               type="button"
+                              size="xs"
+                              variant="secondary"
+                              iconOnly
+                              leadingIcon={RiRefreshLine}
                               onClick={() => handleSyncOrgPlanAllotment(org.id, org.name)}
-                              style={{ padding: "4px 8px", borderRadius: "4px", fontSize: "11px", fontWeight: "700", background: "#f5f3ff", color: "#6d28d9", border: "1px solid #ddd6fe", cursor: "pointer" }}
-                              title="Re-synchronize quotas and services strictly to active plan entitlements"
-                            >
-                              Sync Plan
-                            </button>
+                              title="Sync Plan Entitlements"
+                              aria-label="Sync Plan Entitlements"
+                            />
                             {org.plan_id && org.plan_id !== "free" && (
-                              <button
+                              <Button
                                 type="button"
+                                size="xs"
+                                variant="secondary"
+                                iconOnly
+                                leadingIcon={RiCloseCircleLine}
                                 onClick={() => handleRemoveSubscription(org)}
-                                style={{ padding: "4px 8px", borderRadius: "4px", fontSize: "11px", fontWeight: "700", background: "#fff7ed", color: "#c2410c", border: "1px solid #fed7aa", cursor: "pointer" }}
-                                title="Revoke subscription and reset to Free tier"
-                              >
-                                Revoke Sub
-                              </button>
+                                title="Revoke Subscription"
+                                aria-label="Revoke Subscription"
+                              />
                             )}
-                            <button
+                            <Button
                               type="button"
+                              size="xs"
+                              variant="secondary"
+                              iconOnly
+                              leadingIcon={org.status === "active" ? RiPauseCircleLine : RiPlayCircleLine}
                               onClick={() => handleToggleOrgStatus(org)}
-                              style={{ padding: "4px 8px", borderRadius: "4px", fontSize: "11px", fontWeight: "700", background: org.status === "active" ? "#fef2f2" : "#ecfdf5", color: org.status === "active" ? "#dc2626" : "#059669", border: "1px solid #cbd5e1", cursor: "pointer" }}
-                            >
-                              {org.status === "active" ? "Suspend" : "Activate"}
-                            </button>
-                            <button
+                              title={org.status === "active" ? "Suspend Organization" : "Activate Organization"}
+                              aria-label={org.status === "active" ? "Suspend Organization" : "Activate Organization"}
+                            />
+                            <Button
                               type="button"
+                              size="xs"
+                              variant="danger"
+                              iconOnly
+                              leadingIcon={RiDeleteBinLine}
                               onClick={() => handleDeleteOrg(org)}
-                              style={{ padding: "4px 8px", borderRadius: "4px", fontSize: "11px", fontWeight: "700", background: "#fee2e2", color: "#dc2626", border: "1px solid #fca5a5", cursor: "pointer" }}
-                              title="Delete institution and all child data"
-                            >
-                              Delete
-                            </button>
+                              title="Delete Institution"
+                              aria-label="Delete Institution"
+                            />
                           </div>
                         </td>
                       </tr>

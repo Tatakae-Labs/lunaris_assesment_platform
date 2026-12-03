@@ -7,8 +7,10 @@ import {
   RiAlertLine,
   RiCameraLine,
   RiEyeLine,
+  RiFileList3Line,
   RiGroupLine,
   RiRefreshLine,
+  RiShieldCheckLine,
   RiSmartphoneLine,
   RiTimeLine,
 } from "@remixicon/react";
@@ -412,32 +414,35 @@ export default function LiveProctorDashboard({ organizationId }) {
         </div>
 
         {/* View Switcher & Action Bar */}
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           {/* View Mode Tabs */}
           <div className="flex rounded-xl bg-background-secondary-default p-1 border border-separator-border gap-1">
             <Button
               type="button"
               size="small"
+              leadingIcon={RiCameraLine}
               variant={activeTab === "cctv" ? "primary" : "ghost"}
               onClick={() => setActiveTab("cctv")}
             >
-              CCTV Multi-Cam Wall ({activeCount})
+              Cameras ({activeCount})
             </Button>
             <Button
               type="button"
               size="small"
+              leadingIcon={RiFileList3Line}
               variant={activeTab === "table" ? "primary" : "ghost"}
               onClick={() => setActiveTab("table")}
             >
-              Audit Table ({sessions.length})
+              Audit ({sessions.length})
             </Button>
             <Button
               type="button"
               size="small"
+              leadingIcon={RiShieldCheckLine}
               variant={activeTab === "appeals" ? "primary" : "ghost"}
               onClick={() => setActiveTab("appeals")}
             >
-              Candidate Appeals ({appeals.filter(a => a.status === 'pending').length})
+              Appeals ({appeals.filter(a => a.status === 'pending').length})
             </Button>
           </div>
 
@@ -445,11 +450,12 @@ export default function LiveProctorDashboard({ organizationId }) {
             type="button"
             variant="secondary"
             size="small"
+            iconOnly
             leadingIcon={RiRefreshLine}
+            aria-label="Sync Feeds"
+            title="Sync Feeds"
             onClick={() => { loadSessions(); loadAppeals(); setRefreshKey(Date.now()); }}
-          >
-            Sync Feeds
-          </Button>
+          />
         </div>
       </div>
 

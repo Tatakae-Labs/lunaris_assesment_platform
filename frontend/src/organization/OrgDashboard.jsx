@@ -27,14 +27,22 @@ import { StatCards } from "@/components/application/dashboard/stat-cards";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { Meter } from "@/components/base/meter/meter";
-import { ThemeToggle } from "@/components/application/theme/theme-toggle";
 import {
   RiAddLine,
+  RiBarChartBoxLine,
   RiDatabase2Line,
+  RiDeleteBinLine,
+  RiEditLine,
   RiFileList3Line,
+  RiFilePdfLine,
+  RiFlashlightLine,
   RiGraduationCapLine,
   RiGroupLine,
+  RiKeyLine,
+  RiMailSendLine,
+  RiRocketLine,
   RiShieldCheckLine,
+  RiShieldUserLine,
   RiUserAddLine,
   RiVipCrownLine,
 } from "@remixicon/react";
@@ -1593,17 +1601,16 @@ export default function OrgDashboard({
 
           {/* Header Action Buttons */}
           <div className="flex items-center gap-2">
-            <ThemeToggle />
             <Button
               type="button"
               variant="secondary"
               size="small"
+              iconOnly
               leadingIcon={RiGraduationCapLine}
               onClick={() => openClassroomModal(null, "upload_anything")}
-              title="Upload anything directly to Google Classroom"
-            >
-              <span className="hide-on-mobile">Google Classroom</span>
-            </Button>
+              title="Upload to Google Classroom"
+              aria-label="Upload to Google Classroom"
+            />
 
             <Button
               type="button"
@@ -1668,7 +1675,7 @@ export default function OrgDashboard({
                   onClick={() => openClassroomModal(null, "upload_anything")}
                   title="Upload exam, notes, or announcement directly to Google Classroom"
                 >
-                  Upload to Classroom
+                  Classroom
                 </Button>
 
                 <Button
@@ -1678,7 +1685,7 @@ export default function OrgDashboard({
                   leadingIcon={RiUserAddLine}
                   onClick={() => setShowInviteModal(true)}
                 >
-                  Invite Faculty
+                  Invite
                 </Button>
 
                 <Button
@@ -1688,7 +1695,7 @@ export default function OrgDashboard({
                   leadingIcon={RiVipCrownLine}
                   onClick={() => setActiveTab("billing")}
                 >
-                  Plan &amp; UPI Billing
+                  Billing
                 </Button>
               </div>
             </div>
@@ -2145,77 +2152,99 @@ export default function OrgDashboard({
                               </button>
 
                               {/* Google Classroom Direct Upload */}
-                              <button
+                              <Button
                                 type="button"
+                                size="xs"
+                                variant="secondary"
+                                iconOnly
+                                leadingIcon={RiGraduationCapLine}
                                 onClick={() => openClassroomModal(ex.id, "upload_anything")}
-                                title="Upload this exam directly to Google Classroom"
-                                style={ex.classroom_coursework_id ? { color: "#16a34a", fontWeight: "700" } : {}}
-                              >
-                                Classroom {ex.classroom_coursework_id ? "" : ""}
-                              </button>
+                                title="Upload to Google Classroom"
+                                aria-label="Upload to Google Classroom"
+                              />
 
                               {ex.status === "draft" && (
-                                <button
+                                <Button
                                   type="button"
+                                  size="xs"
+                                  variant="primary"
+                                  iconOnly
+                                  leadingIcon={RiRocketLine}
                                   onClick={() => handlePublishExam(ex.id)}
                                   title="Publish Exam to Candidates"
-                                  className="success"
-                                >
-                                  Publish
-                                </button>
+                                  aria-label="Publish Exam"
+                                />
                               )}
 
                               {orgServices.bulk_enrollment !== false && (
-                                <button
+                                <Button
                                   type="button"
+                                  size="xs"
+                                  variant="secondary"
+                                  iconOnly
+                                  leadingIcon={RiKeyLine}
                                   onClick={() => setSelectedEnrollmentExam(ex)}
-                                  title="Manage Candidate UIDs and Passwords"
-                                >
-                                  UIDs
-                                </button>
+                                  title="Manage Candidate UIDs & PINs"
+                                  aria-label="Manage Candidate UIDs"
+                                />
                               )}
 
-                              <button
+                              <Button
                                 type="button"
+                                size="xs"
+                                variant="secondary"
+                                iconOnly
+                                leadingIcon={RiFilePdfLine}
                                 onClick={() => api.downloadExamCredentialsPdf(ex.id, ex.room_code || "EXAM")}
-                                title="Download Printable Credentials Sheet (Login UIDs & Passwords PDF)"
-                              >
-                                PDF
-                              </button>
+                                title="Download Credentials PDF"
+                                aria-label="Download Credentials PDF"
+                              />
 
                               {ex.mode === "quick_quiz" && orgServices.quick_quiz !== false && (
-                                <button
+                                <Button
                                   type="button"
+                                  size="xs"
+                                  variant="primary"
+                                  iconOnly
+                                  leadingIcon={RiFlashlightLine}
                                   onClick={() => handleHostQuickQuizRoom(ex.id)}
                                   disabled={hostingRoom}
                                   title="Host Quick Quiz Arena"
-                                  style={{ color: "var(--accent-amber)" }}
-                                >
-                                  Host
-                                </button>
+                                  aria-label="Host Quick Quiz Arena"
+                                />
                               )}
 
                               {orgServices.detailed_analytics !== false && (
-                                <button
+                                <Button
                                   type="button"
+                                  size="xs"
+                                  variant="secondary"
+                                  iconOnly
+                                  leadingIcon={RiBarChartBoxLine}
                                   onClick={() => setAnalyticsExamId(ex.id)}
                                   title="View Candidate Analytics"
-                                >
-                                  Stats
-                                </button>
+                                  aria-label="View Candidate Analytics"
+                                />
                               )}
 
-                              <button
+                              <Button
                                 type="button"
+                                size="xs"
+                                variant="secondary"
+                                iconOnly
+                                leadingIcon={RiEditLine}
                                 onClick={() => handleOpenEditExam(ex)}
                                 title="Edit Exam Configuration"
-                              >
-                                Edit
-                              </button>
+                                aria-label="Edit Exam"
+                              />
 
                               {/* Send Scheduled Email Invites */}
-                              <button
+                              <Button
                                 type="button"
+                                size="xs"
+                                variant="secondary"
+                                iconOnly
+                                leadingIcon={RiMailSendLine}
                                 disabled={sendingInvitesExamId === ex.id}
                                 onClick={async () => {
                                   setSendingInvitesExamId(ex.id);
@@ -2228,51 +2257,35 @@ export default function OrgDashboard({
                                     setSendingInvitesExamId(null);
                                   }
                                 }}
-                                title="Send Email Invites to Enrolled Candidates"
-                                style={{
-                                  color: "#059669",
-                                  fontWeight: "600"
-                                }}
-                              >
-                                {sendingInvitesExamId === ex.id ? "Sending..." : "Email Invites"}
-                              </button>
+                                title={sendingInvitesExamId === ex.id ? "Sending invites..." : "Send Email Invites"}
+                                aria-label="Send Email Invites"
+                              />
 
                               {/* Dedicated Live Proctor Console Shortcut */}
                               {ex.mode === "proctored_cbt" && (
-                                <button
+                                <Button
                                   type="button"
+                                  size="xs"
+                                  variant="secondary"
+                                  iconOnly
+                                  leadingIcon={RiShieldUserLine}
                                   onClick={() => window.open("/proctor", "_blank")}
-                                  title="Open Live Proctoring Console in New Window"
-                                  style={{
-                                    color: "#0284c7",
-                                    fontWeight: "600"
-                                  }}
-                                >
-                                  Proctor ↗
-                                </button>
+                                  title="Open Live Proctoring Console"
+                                  aria-label="Open Live Proctoring Console"
+                                />
                               )}
 
                               {/* Delete Exam Action Button */}
-                              <button
+                              <Button
                                 type="button"
+                                size="xs"
+                                variant="danger"
+                                iconOnly
+                                leadingIcon={RiDeleteBinLine}
                                 onClick={() => setExamToDelete(ex)}
-                                title="Permanently Delete Examination"
-                                style={{
-                                  color: "#dc2626",
-                                  fontWeight: "600"
-                                }}
-                              >
-                                Delete
-                              </button>
-
-                              <button
-                                type="button"
-                                onClick={() => handleDeleteExam(ex)}
-                                title="Delete Exam Permanently"
-                                className="danger"
-                              >
-                                
-                              </button>
+                                title="Delete Examination"
+                                aria-label="Delete Examination"
+                              />
                             </div>
                           </td>
                         </tr>
