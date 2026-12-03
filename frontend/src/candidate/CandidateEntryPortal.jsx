@@ -5,6 +5,7 @@ import { offlineStorage } from "../shared/offlineStorage";
 import MediaPipeProctor from "../proctoring/MediaPipeProctor";
 import NumericalKeypad from "./NumericalKeypad";
 import QuestionPalette from "./QuestionPalette";
+import { Chip } from "@/components/base/badges/chip";
 
 export default function CandidateEntryPortal({
   initialExamSlug = "",
@@ -741,27 +742,22 @@ export default function CandidateEntryPortal({
     <div style={{ minHeight: "100vh", background: "#ffffff", color: "var(--text-primary)" }}>
       {/* ----------------- STEP 1: UID & PIN ENTRY ----------------- */}
       {step === "uid_entry" && (
-        <div style={{ maxWidth: "480px", margin: "70px auto", padding: "0 20px" }}>
-          <div className="dash-card" style={{ padding: "36px", background: "#ffffff" }}>
-            <div style={{ textAlign: "center", marginBottom: "24px" }}>
+        <div className="mx-auto my-16 max-w-[480px] px-5">
+          <div className="rounded-3xl border border-border-button-default bg-background-primary-default p-9 shadow-sm">
+            <div className="text-center mb-6 flex flex-col items-center">
               <img
                 src="/logo.png"
                 alt="Lunaris"
-                style={{
-                  width: "56px",
-                  height: "56px",
-                  objectFit: "contain",
-                  borderRadius: "50%",
-                  margin: "0 auto 14px auto",
-                  display: "block",
-                  boxShadow: "0 4px 12px rgba(0,0,0,0.08)"
-                }}
+                className="size-14 rounded-full object-contain mb-3.5 shadow-sm"
               />
-              <h2 style={{ fontSize: "24px", fontWeight: "800", color: "var(--text-primary)" }}>
+              <Chip variant="caption" color="blue" className="mb-2">
+                Candidate Examination Portal
+              </Chip>
+              <h2 className="text-title-1-medium text-text-primary m-0">
                 Lunaris Assessment Platform
               </h2>
-              <p style={{ fontSize: "13px", color: "var(--text-muted)", marginTop: "4px" }}>
-                Candidate Examination Portal • Enter your assigned UID to begin
+              <p className="text-body-regular text-text-secondary mt-1">
+                Enter your assigned UID and PIN to begin your assessment
               </p>
             </div>
 

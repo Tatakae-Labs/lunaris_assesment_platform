@@ -1,5 +1,17 @@
 import React, { useState, useEffect, useRef } from "react";
 import { api, API_BASE_URL } from "../shared/api";
+import { StatCards } from "@/components/application/dashboard/stat-cards";
+import { Button } from "@/components/base/buttons/button";
+import { Chip } from "@/components/base/badges/chip";
+import {
+  RiAlertLine,
+  RiCameraLine,
+  RiEyeLine,
+  RiGroupLine,
+  RiRefreshLine,
+  RiSmartphoneLine,
+  RiTimeLine,
+} from "@remixicon/react";
 
 // ── Neural Vision Annotation Helpers ─────────────────────────────────────────
 
@@ -376,225 +388,132 @@ export default function LiveProctorDashboard({ organizationId }) {
   }[gridLayout] || "repeat(auto-fill, minmax(320px, 1fr))";
 
   return (
-    <div style={{ padding: "28px 20px", maxWidth: "1360px", margin: "0 auto" }}>
+    <div className="mx-auto max-w-[1360px] px-5 py-7 flex flex-col gap-5">
       {/* Top Header & Console Controls */}
-      <div style={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        flexWrap: "wrap",
-        gap: "16px",
-        marginBottom: "20px"
-      }}>
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <div className="flex items-center gap-2.5">
             <img
               src="/logo.png"
               alt="Lunaris"
-              style={{ width: "28px", height: "28px", objectFit: "contain", borderRadius: "50%" }}
+              className="size-7 rounded-full object-contain"
             />
-            <h2 style={{ fontSize: "24px", fontWeight: "800", color: "var(--text-primary)", fontFamily: "var(--font-display)" }}>
-              Live CCTV Surveillance & Integrity Center
+            <h2 className="text-title-1-medium text-text-primary m-0">
+              Live CCTV Surveillance &amp; Integrity Center
             </h2>
-            <span style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "6px",
-              padding: "3px 10px",
-              background: "#fee2e2",
-              color: "#dc2626",
-              borderRadius: "9999px",
-              fontSize: "11px",
-              fontWeight: "800",
-              letterSpacing: "0.5px"
-            }}>
-              <span style={{
-                width: "8px",
-                height: "8px",
-                borderRadius: "50%",
-                background: "#dc2626",
-                display: "inline-block",
-                boxShadow: "0 0 8px rgba(220, 38, 38, 0.8)",
-                animation: "pulse 1.5s infinite"
-              }} />
+            <Chip variant="caption" color="rose" className="gap-1.5">
+              <span className="size-2 rounded-full bg-status-rose-text animate-pulse inline-block" />
               REC • LIVE
-            </span>
+            </Chip>
           </div>
-          <p style={{ color: "var(--text-secondary)", fontSize: "13px", marginTop: "4px" }}>
+          <p className="text-body-regular text-text-secondary mt-1">
             Real-time candidate CCTV video surveillance wall, neural vision telemetry, and proctor intervention.
           </p>
         </div>
 
         {/* View Switcher & Action Bar */}
-        <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
+        <div className="flex flex-wrap items-center gap-3">
           {/* View Mode Tabs */}
-          <div style={{ display: "flex", background: "var(--bg-secondary)", borderRadius: "8px", padding: "3px" }}>
-            <button
+          <div className="flex rounded-xl bg-background-secondary-default p-1 border border-separator-border gap-1">
+            <Button
               type="button"
+              size="small"
+              variant={activeTab === "cctv" ? "primary" : "ghost"}
               onClick={() => setActiveTab("cctv")}
-              style={{
-                padding: "7px 16px",
-                borderRadius: "6px",
-                border: "none",
-                fontSize: "13px",
-                fontWeight: "700",
-                cursor: "pointer",
-                display: "flex",
-                alignItems: "center",
-                gap: "6px",
-                background: activeTab === "cctv" ? "var(--bg-surface)" : "transparent",
-                color: activeTab === "cctv" ? "var(--accent-blue)" : "var(--text-muted)",
-                boxShadow: activeTab === "cctv" ? "var(--card-shadow)" : "none"
-              }}
             >
-               CCTV Multi-Cam Wall ({activeCount})
-            </button>
-            <button
+              CCTV Multi-Cam Wall ({activeCount})
+            </Button>
+            <Button
               type="button"
+              size="small"
+              variant={activeTab === "table" ? "primary" : "ghost"}
               onClick={() => setActiveTab("table")}
-              style={{
-                padding: "7px 16px",
-                borderRadius: "6px",
-                border: "none",
-                fontSize: "13px",
-                fontWeight: "700",
-                cursor: "pointer",
-                display: "flex",
-                alignItems: "center",
-                gap: "6px",
-                background: activeTab === "table" ? "var(--bg-surface)" : "transparent",
-                color: activeTab === "table" ? "var(--accent-blue)" : "var(--text-muted)",
-                boxShadow: activeTab === "table" ? "var(--card-shadow)" : "none"
-              }}
             >
-               Audit Table ({sessions.length})
-            </button>
-            <button
+              Audit Table ({sessions.length})
+            </Button>
+            <Button
               type="button"
+              size="small"
+              variant={activeTab === "appeals" ? "primary" : "ghost"}
               onClick={() => setActiveTab("appeals")}
-              style={{
-                padding: "7px 16px",
-                borderRadius: "6px",
-                border: "none",
-                fontSize: "13px",
-                fontWeight: "700",
-                cursor: "pointer",
-                display: "flex",
-                alignItems: "center",
-                gap: "6px",
-                background: activeTab === "appeals" ? "var(--bg-surface)" : "transparent",
-                color: activeTab === "appeals" ? "var(--accent-blue)" : "var(--text-muted)",
-                boxShadow: activeTab === "appeals" ? "var(--card-shadow)" : "none"
-              }}
             >
-               Candidate Appeals ({appeals.filter(a => a.status === 'pending').length})
-            </button>
+              Candidate Appeals ({appeals.filter(a => a.status === 'pending').length})
+            </Button>
           </div>
 
-          <button
+          <Button
             type="button"
+            variant="secondary"
+            size="small"
+            leadingIcon={RiRefreshLine}
             onClick={() => { loadSessions(); loadAppeals(); setRefreshKey(Date.now()); }}
-            style={{
-              padding: "8px 14px",
-              background: "var(--bg-surface)",
-              color: "var(--accent-blue)",
-              border: "1px solid var(--border-subtle)",
-              borderRadius: "8px",
-              fontSize: "13px",
-              fontWeight: "600",
-              boxShadow: "var(--card-shadow)",
-              cursor: "pointer",
-              display: "flex",
-              alignItems: "center",
-              gap: "6px"
-            }}
           >
-            ↻ Sync Feeds
-          </button>
+            Sync Feeds
+          </Button>
         </div>
       </div>
 
-      {/* Overview Metric Cards */}
-      <div style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-        gap: "14px",
-        marginBottom: "20px"
-      }}>
-        <div className="dash-card" style={{ padding: "16px" }}>
-          <div style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: "700", textTransform: "uppercase" }}>
-             Supervised Active Cameras
-          </div>
-          <div style={{ fontSize: "26px", fontWeight: "900", color: "var(--accent-blue)", marginTop: "4px" }}>
-            {activeCount} <span style={{ fontSize: "13px", color: "var(--text-muted)", fontWeight: "500" }}>/ {sessions.length} enrolled</span>
-          </div>
-        </div>
-
-        <div className="dash-card" style={{ padding: "16px" }}>
-          <div style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: "700", textTransform: "uppercase" }}>
-             Flagged Anomalies
-          </div>
-          <div style={{ fontSize: "26px", fontWeight: "900", color: criticalIncidents > 0 ? "var(--accent-rose)" : "var(--accent-emerald)", marginTop: "4px" }}>
-            {criticalIncidents} <span style={{ fontSize: "13px", color: "var(--text-muted)", fontWeight: "500" }}>critical</span>
-          </div>
-        </div>
-
-        <div className="dash-card" style={{ padding: "16px" }}>
-          <div style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: "700", textTransform: "uppercase" }}>
-             Mobile &amp; Object Detection
-          </div>
-          <div style={{ fontSize: "26px", fontWeight: "900", color: "var(--text-primary)", marginTop: "4px" }}>
-            {sessions.filter(s => s.latest_event_type === "prohibited_object").length} <span style={{ fontSize: "13px", color: "var(--text-muted)", fontWeight: "500" }}>alerts</span>
-          </div>
-        </div>
-
-        {/* ── NEW: Multi-Face Recognition KPI ─────────────────────────── */}
-        <div className="dash-card" style={{
-          padding: "16px",
-          borderLeft: "4px solid #7c3aed",
-          position: "relative", overflow: "hidden"
-        }}>
-          <div style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: "700", textTransform: "uppercase", display: "flex", alignItems: "center", gap: "6px" }}>
-             Multi-Face Detections
-            <span style={{ fontSize: "10px", padding: "1px 5px", background: "#f5f3ff", color: "#7c3aed", borderRadius: "4px", fontWeight: "700" }}>NEURAL CV</span>
-          </div>
-          <div style={{ fontSize: "26px", fontWeight: "900", color: "#7c3aed", marginTop: "4px" }}>
-            {sessions.filter(s => s.latest_event_type === "multiple_faces_detected").length}
-            <span style={{ fontSize: "13px", color: "var(--text-muted)", fontWeight: "500" }}> sessions</span>
-          </div>
-          <div style={{ fontSize: "11px", color: "var(--text-muted)", marginTop: "3px", fontWeight: "600" }}>
-            Face recognition · impersonation guard
-          </div>
-        </div>
-
-        {/* ── Student Eye & Gaze Tracking KPI ────────────────────────── */}
-        <div className="dash-card" style={{
-          padding: "16px",
-          borderLeft: "4px solid #0284c7",
-          position: "relative", overflow: "hidden"
-        }}>
-          <div style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: "700", textTransform: "uppercase", display: "flex", alignItems: "center", gap: "6px" }}>
-             Eye &amp; Gaze Detection
-            <span style={{ fontSize: "10px", padding: "1px 5px", background: "#f0f9ff", color: "#0284c7", borderRadius: "4px", fontWeight: "700" }}>PUPIL CV</span>
-          </div>
-          <div style={{ fontSize: "26px", fontWeight: "900", color: "#0284c7", marginTop: "4px" }}>
-            {sessions.filter(s => ["excessive_movement", "eye_deviation", "gaze_deviation", "looking_away"].includes(s.latest_event_type)).length}
-            <span style={{ fontSize: "13px", color: "var(--text-muted)", fontWeight: "500" }}> flagged</span>
-          </div>
-          <div style={{ fontSize: "11px", color: "var(--text-muted)", marginTop: "3px", fontWeight: "600" }}>
-            Off-screen gaze · student focus tracking
-          </div>
-        </div>
-
-        <div className="dash-card" style={{ padding: "16px" }}>
-          <div style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: "700", textTransform: "uppercase" }}>
-             CCTV System Clock
-          </div>
-          <div style={{ fontSize: "22px", fontWeight: "800", color: "var(--text-primary)", fontFamily: "var(--font-mono)", marginTop: "6px" }}>
-            {cctvTime} <span style={{ fontSize: "11px", color: "#16a34a", fontWeight: "700" }}>● UTC</span>
-          </div>
-        </div>
-      </div>
+      {/* BoardUI Overview Metric Cards */}
+      <StatCards
+        variant="footer"
+        className="lg:grid-cols-3"
+        stats={[
+          {
+            icon: RiCameraLine,
+            label: "Active Cameras",
+            value: String(activeCount),
+            delta: `${sessions.length} enrolled`,
+            deltaColor: activeCount > 0 ? "lime" : "neutral",
+            tone: "blue",
+            caption: "Supervised feeds",
+          },
+          {
+            icon: RiAlertLine,
+            label: "Flagged Anomalies",
+            value: String(criticalIncidents),
+            delta: criticalIncidents > 0 ? "Critical" : "Clear",
+            deltaColor: criticalIncidents > 0 ? "rose" : "lime",
+            tone: "pink",
+            caption: "Integrity alerts",
+          },
+          {
+            icon: RiSmartphoneLine,
+            label: "Object Detection",
+            value: String(sessions.filter(s => s.latest_event_type === "prohibited_object").length),
+            delta: "COCO-SSD",
+            deltaColor: "neutral",
+            tone: "orange",
+            caption: "Prohibited devices",
+          },
+          {
+            icon: RiGroupLine,
+            label: "Multi-Face CV",
+            value: String(sessions.filter(s => s.latest_event_type === "multiple_faces_detected").length),
+            delta: "Neural CV",
+            deltaColor: sessions.some(s => s.latest_event_type === "multiple_faces_detected") ? "rose" : "neutral",
+            tone: "purple",
+            caption: "Impersonation guard",
+          },
+          {
+            icon: RiEyeLine,
+            label: "Eye & Gaze",
+            value: String(sessions.filter(s => ["excessive_movement", "eye_deviation", "gaze_deviation", "looking_away"].includes(s.latest_event_type)).length),
+            delta: "Pupil CV",
+            deltaColor: "neutral",
+            tone: "sky",
+            caption: "Off-screen gaze",
+          },
+          {
+            icon: RiTimeLine,
+            label: "CCTV System Clock",
+            value: cctvTime,
+            delta: "UTC Live",
+            deltaColor: "lime",
+            tone: "emerald",
+            caption: "Synced telemetry",
+          },
+        ]}
+      />
 
       {/* CCTV Wall View */}
       {activeTab === "cctv" && (

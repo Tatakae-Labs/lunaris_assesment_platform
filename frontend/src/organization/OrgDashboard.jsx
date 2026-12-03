@@ -23,6 +23,21 @@ import EnrollmentManagerModal from "./EnrollmentManagerModal";
 import LiveProctorDashboard from "../proctor-console/LiveProctorDashboard";
 import CandidateCapacityModal from "./CandidateCapacityModal";
 import { toast } from "../shared/toast";
+import { StatCards } from "@/components/application/dashboard/stat-cards";
+import { Button } from "@/components/base/buttons/button";
+import { Chip } from "@/components/base/badges/chip";
+import { Meter } from "@/components/base/meter/meter";
+import { ThemeToggle } from "@/components/application/theme/theme-toggle";
+import {
+  RiAddLine,
+  RiDatabase2Line,
+  RiFileList3Line,
+  RiGraduationCapLine,
+  RiGroupLine,
+  RiShieldCheckLine,
+  RiUserAddLine,
+  RiVipCrownLine,
+} from "@remixicon/react";
 
 // ── helpers ──────────────────────────────────────────────────────────────────
 function getInitials(name = "") {
@@ -1064,7 +1079,7 @@ export default function OrgDashboard({
 
   // ── render ────────────────────────────────────────────────────────────────
   return (
-    <div style={{ display: "flex", height: "100vh", maxHeight: "100vh", width: "100vw", overflow: "hidden", background: "#f8fafc", color: "var(--text-primary)", position: "relative" }}>
+    <div className="flex h-screen max-h-screen w-screen overflow-hidden bg-background-full text-text-primary relative">
 
       {/* ── MOBILE BACKDROP OVERLAY ────────────────────────────────────────── */}
       {mobileMenuOpen && (
@@ -1535,19 +1550,8 @@ export default function OrgDashboard({
       <div style={{ flex: 1, minWidth: 0, height: "100vh", maxHeight: "100vh", display: "flex", flexDirection: "column", overflow: "hidden" }}>
 
         {/* Top Header Bar */}
-        <header style={{
-          flexShrink: 0,
-          zIndex: 40,
-          background: "#ffffff",
-          borderBottom: "1px solid var(--border-subtle)",
-          height: "64px",
-          padding: "0 clamp(16px, 2vw, 28px)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "16px"
-        }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+        <header className="shrink-0 z-40 bg-background-primary-default border-b border-separator-border h-16 px-4 md:px-7 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
             {/* Mobile Hamburger Toggle Button */}
             <button
               type="button"
@@ -1571,7 +1575,7 @@ export default function OrgDashboard({
             </button>
 
             <div>
-              <h2 style={{ fontSize: "17px", fontWeight: "800", color: "#0f172a", margin: 0 }}>
+              <h2 className="text-headline-semibold text-text-primary m-0">
                 {activeTab === "exams" && "Examinations and Assessments"}
                 {activeTab === "questions" && "Curriculum Question Bank"}
                 {activeTab === "templates" && "Question Paper Templates"}
@@ -1581,57 +1585,35 @@ export default function OrgDashboard({
                 {activeTab === "members" && "Faculty and Workspace Team"}
                 {activeTab === "billing" && "Subscription and UPI Billing"}
               </h2>
-              <span style={{ fontSize: "12px", color: "var(--text-muted)" }}>
+              <span className="text-caption-1-medium text-text-secondary">
                 {displayOrgName} · {orgUsage?.plan_name || "Free Starter Tier"}
               </span>
             </div>
           </div>
 
           {/* Header Action Buttons */}
-          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <button
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <Button
               type="button"
+              variant="secondary"
+              size="small"
+              leadingIcon={RiGraduationCapLine}
               onClick={() => openClassroomModal(null, "upload_anything")}
-              style={{
-                padding: "7px 12px",
-                fontSize: "12px",
-                fontWeight: "600",
-                borderRadius: "6px",
-                border: "1px solid #bbf7d0",
-                background: "#f0fdf4",
-                color: "#16a34a",
-                cursor: "pointer",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "5px"
-              }}
               title="Upload anything directly to Google Classroom"
             >
-              <GraduationCapIcon size={16} />
               <span className="hide-on-mobile">Google Classroom</span>
-            </button>
+            </Button>
 
-            <button
+            <Button
               type="button"
+              variant="primary"
+              size="small"
+              leadingIcon={RiAddLine}
               onClick={() => setShowCreateExamModal(true)}
-              style={{
-                padding: "7px 14px",
-                background: "var(--accent-blue)",
-                color: "#ffffff",
-                borderRadius: "6px",
-                fontSize: "12px",
-                fontWeight: "700",
-                border: "none",
-                cursor: "pointer",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "5px",
-                boxShadow: "0 1px 2px rgba(37,99,235,0.2)"
-              }}
             >
-              <span>+</span>
               <span className="hide-on-mobile">New Exam</span>
-            </button>
+            </Button>
           </div>
         </header>
 
@@ -1648,276 +1630,157 @@ export default function OrgDashboard({
           />
 
           {/* ── UNIFIED ACADEMY OVERVIEW & QUOTA RIBBON ───────────────────────── */}
-          <div style={{
-            background: "#ffffff",
-            border: "1px solid var(--border-subtle)",
-            borderRadius: "12px",
-            padding: "20px 24px",
-            marginBottom: "24px",
-            boxShadow: "0 1px 3px rgba(0, 0, 0, 0.03)"
-          }}>
+          <div className="rounded-3xl border border-border-button-default bg-background-primary-default p-6 mb-6 flex flex-col gap-5">
             {/* Top Row: Academy identity & Quick tool links */}
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "16px", marginBottom: "20px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-                <div style={{
-                  width: "44px",
-                  height: "44px",
-                  borderRadius: "10px",
-                  background: "var(--accent-blue-subtle)",
-                  color: "var(--accent-blue)",
-                  fontSize: "18px",
-                  fontWeight: "800",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  border: "1px solid rgba(37,99,235,0.15)"
-                }}>
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-3.5">
+                <div className="size-11 rounded-xl bg-accent-50 text-accent-600 text-title-3-bold flex items-center justify-center border border-accent-200 shrink-0">
                   {orgInitials || "LN"}
                 </div>
                 <div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-                    <h1 style={{ fontSize: "20px", fontWeight: "800", color: "#0f172a", fontFamily: "var(--font-display)" }}>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <h1 className="text-title-2-semibold text-text-primary m-0">
                       {displayOrgName}
                     </h1>
-                    <span style={{
-                      fontSize: "11px",
-                      fontWeight: "700",
-                      textTransform: "uppercase",
-                      letterSpacing: "0.5px",
-                      padding: "3px 9px",
-                      borderRadius: "6px",
-                      background: (orgUsage?.plan_id === "institution" ? "#eff6ff" : orgUsage?.plan_id === "creator_pro" ? "#f5f3ff" : "#f8fafc"),
-                      color: (orgUsage?.plan_id === "institution" ? "#1d4ed8" : orgUsage?.plan_id === "creator_pro" ? "#6d28d9" : "#475569"),
-                      border: `1px solid ${orgUsage?.plan_id === "institution" ? "#bfdbfe" : orgUsage?.plan_id === "creator_pro" ? "#ddd6fe" : "#cbd5e1"}`
-                    }}>
+                    <Chip
+                      variant="caption"
+                      color={orgUsage?.plan_id === "institution" ? "blue" : orgUsage?.plan_id === "creator_pro" ? "purple" : "soft"}
+                    >
                       {orgUsage?.plan_name || (currentPlan === "institution" ? "Institution Plan" : currentPlan === "creator_pro" ? "Creator Pro" : "Free Starter Tier")}
-                    </span>
-                    <span style={{ fontSize: "12px", color: "var(--text-muted)", fontFamily: "var(--font-mono)" }}>
+                    </Chip>
+                    <span className="text-caption-1-medium text-text-tertiary font-mono">
                       ID: {activeOrgId.slice(0, 8)}...
                     </span>
                   </div>
-                  <p style={{ fontSize: "12px", color: "var(--text-muted)", marginTop: "2px" }}>
+                  <p className="text-body-2-regular text-text-secondary mt-0.5">
                     Multi-tenant specialized assessment workspace with automated anti-cheat, secure computer-based testing, and real-time proctoring.
                   </p>
                 </div>
               </div>
 
               {/* Quick Action Tools */}
-              <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-                <button
+              <div className="flex flex-wrap items-center gap-2">
+                <Button
                   type="button"
+                  variant="secondary"
+                  size="small"
+                  leadingIcon={RiGraduationCapLine}
                   onClick={() => openClassroomModal(null, "upload_anything")}
-                  style={{
-                    padding: "7px 12px",
-                    fontSize: "12px",
-                    fontWeight: "600",
-                    borderRadius: "6px",
-                    border: "1px solid #bbf7d0",
-                    background: "#f0fdf4",
-                    color: "#16a34a",
-                    cursor: "pointer",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "5px"
-                  }}
                   title="Upload exam, notes, or announcement directly to Google Classroom"
                 >
-                  <span>Upload to Classroom</span>
-                </button>
+                  Upload to Classroom
+                </Button>
 
-                <button
+                <Button
                   type="button"
+                  variant="secondary"
+                  size="small"
+                  leadingIcon={RiUserAddLine}
                   onClick={() => setShowInviteModal(true)}
-                  style={{
-                    padding: "7px 12px",
-                    fontSize: "12px",
-                    fontWeight: "600",
-                    borderRadius: "6px",
-                    border: "1px solid var(--border-subtle)",
-                    background: "#ffffff",
-                    color: "var(--text-secondary)",
-                    cursor: "pointer"
-                  }}
                 >
-                  + Invite Faculty
-                </button>
+                  Invite Faculty
+                </Button>
 
-                <button
+                <Button
                   type="button"
+                  variant="primary"
+                  size="small"
+                  leadingIcon={RiVipCrownLine}
                   onClick={() => setActiveTab("billing")}
-                  style={{
-                    padding: "7px 14px",
-                    fontSize: "12px",
-                    fontWeight: "700",
-                    borderRadius: "6px",
-                    border: "1px solid var(--accent-blue)",
-                    background: "#ffffff",
-                    color: "var(--accent-blue)",
-                    cursor: "pointer"
-                  }}
                 >
                   Plan &amp; UPI Billing
-                </button>
+                </Button>
               </div>
             </div>
 
-            {/* 4 Metrics & Quota Cards Grid */}
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "14px" }}>
-              {/* Metric 1: Examinations */}
-              <div style={{
-                background: "#f8fafc",
-                border: "1px solid var(--border-subtle)",
-                borderRadius: "8px",
-                padding: "14px 16px"
-              }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
-                  <span style={{ fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.5px", color: "var(--text-muted)" }}>
-                    Examinations
-                  </span>
-                  <span style={{ fontSize: "11px", color: "var(--text-secondary)", fontWeight: "600" }}>
-                    Limit: {orgUsage?.max_exams || 3}
-                  </span>
-                </div>
-                <div style={{ display: "flex", alignItems: "baseline", gap: "8px" }}>
-                  <span style={{ fontSize: "24px", fontWeight: "800", color: "#0f172a", fontVariantNumeric: "tabular-nums" }}>
-                    {exams.length}
-                  </span>
-                  <span style={{ fontSize: "12px", color: "var(--accent-emerald)", fontWeight: "600" }}>
-                    {exams.filter(e => e.status === "published").length} Published
-                  </span>
-                </div>
-                <div style={{ width: "100%", height: "4px", background: "#e2e8f0", borderRadius: "2px", marginTop: "10px", overflow: "hidden" }}>
-                  <div style={{
-                    width: `${Math.min(100, (exams.length / (orgUsage?.max_exams || 3)) * 100)}%`,
-                    height: "100%",
-                    background: exams.length >= (orgUsage?.max_exams || 3) ? "#ef4444" : "var(--accent-blue)",
-                    borderRadius: "2px",
-                    transition: "width 0.3s ease"
-                  }} />
-                </div>
-              </div>
+            {/* BoardUI KPI StatCards Row */}
+            <StatCards
+              variant="footer"
+              stats={[
+                {
+                  icon: RiFileList3Line,
+                  label: "Examinations",
+                  value: String(exams.length),
+                  delta: `${exams.filter(e => e.status === "published").length} Published`,
+                  deltaColor: exams.filter(e => e.status === "published").length > 0 ? "lime" : "neutral",
+                  tone: "blue",
+                  caption: `Limit: ${orgUsage?.max_exams || 3} exams`,
+                  hint: "Total created examinations vs. your current plan limit.",
+                },
+                {
+                  icon: RiDatabase2Line,
+                  label: "Question Bank",
+                  value: String(questions.length),
+                  delta: `${orgSubjects.length || 0} Subjects`,
+                  deltaColor: questions.length > 0 ? "lime" : "neutral",
+                  tone: "purple",
+                  caption: "Curriculum item repository",
+                  hint: "Curated questions across your academy's subject taxonomy.",
+                },
+                {
+                  icon: RiGroupLine,
+                  label: "Candidate Capacity",
+                  value: String(orgUsage?.candidates_count || 0),
+                  delta: `${Math.round(((orgUsage?.candidates_count || 0) / Math.max(1, orgUsage?.max_candidates || 5000)) * 100)}%`,
+                  deltaColor: (orgUsage?.candidates_count || 0) >= (orgUsage?.max_candidates || 5000) ? "rose" : "lime",
+                  tone: "emerald",
+                  caption: `of ${orgUsage?.max_candidates || 5000} seats`,
+                  hint: "Enrolled candidate seats across active assessments.",
+                },
+                {
+                  icon: RiShieldCheckLine,
+                  label: "AI Proctoring",
+                  value: String(orgUsage?.proctoring_used || 0),
+                  delta: `${orgUsage?.max_proctoring_attempts || 5} max`,
+                  deltaColor: (orgUsage?.proctoring_used || 0) >= (orgUsage?.max_proctoring_attempts || 5) ? "rose" : "neutral",
+                  tone: "sky",
+                  caption: "Invigilated sessions",
+                  hint: "Proctored CBT attempts consumed in the current billing period.",
+                },
+              ]}
+            />
 
-              {/* Metric 2: Question Bank */}
-              <div style={{
-                background: "#f8fafc",
-                border: "1px solid var(--border-subtle)",
-                borderRadius: "8px",
-                padding: "14px 16px"
-              }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
-                  <span style={{ fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.5px", color: "var(--text-muted)" }}>
-                    Question Bank
-                  </span>
+            {/* Quota Utilization Meters + Quick Links */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+              <Meter
+                label="Exam Quota"
+                value={exams.length}
+                maxValue={Math.max(1, orgUsage?.max_exams || 3)}
+                valueLabel={`${exams.length} / ${orgUsage?.max_exams || 3}`}
+                tone={exams.length >= (orgUsage?.max_exams || 3) ? "error" : "accent"}
+                size="sm"
+              />
+              <div
+                onClick={() => setShowCapacityModal(true)}
+                className="cursor-pointer rounded-xl p-1 -m-1 hover:bg-background-secondary-hover transition-colors"
+                title="Click to manage candidate roster and capacity"
+              >
+                <Meter
+                  label="Candidate Seats (Manage Roster ↗)"
+                  value={orgUsage?.candidates_count || 0}
+                  maxValue={Math.max(1, orgUsage?.max_candidates || 5000)}
+                  valueLabel={`${orgUsage?.candidates_count || 0} / ${orgUsage?.max_candidates || 5000}`}
+                  tone={(orgUsage?.candidates_count || 0) >= (orgUsage?.max_candidates || 5000) ? "error" : "success"}
+                  size="sm"
+                />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <Meter
+                  label="Proctoring Attempts"
+                  value={orgUsage?.proctoring_used || 0}
+                  maxValue={Math.max(1, orgUsage?.max_proctoring_attempts || 5)}
+                  valueLabel={`${orgUsage?.proctoring_used || 0} / ${orgUsage?.max_proctoring_attempts || 5}`}
+                  tone={(orgUsage?.proctoring_used || 0) >= (orgUsage?.max_proctoring_attempts || 5) ? "error" : "accent"}
+                  size="sm"
+                />
+                <div className="flex justify-end">
                   <button
                     type="button"
                     onClick={() => setShowSubjectsModal(true)}
-                    style={{
-                      background: "none",
-                      border: "none",
-                      color: "var(--accent-blue)",
-                      fontSize: "11px",
-                      fontWeight: "600",
-                      cursor: "pointer",
-                      padding: 0
-                    }}
+                    className="text-caption-1-semibold text-accent-600 hover:underline bg-transparent border-0 p-0 cursor-pointer"
                   >
-                    Taxonomy ({orgSubjects.length})
+                    Manage Subject Taxonomy ({orgSubjects.length})
                   </button>
-                </div>
-                <div style={{ display: "flex", alignItems: "baseline", gap: "8px" }}>
-                  <span style={{ fontSize: "24px", fontWeight: "800", color: "#0f172a", fontVariantNumeric: "tabular-nums" }}>
-                    {questions.length}
-                  </span>
-                  <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: "500" }}>
-                    Items across {orgSubjects.length || "all"} subjects
-                  </span>
-                </div>
-                <div style={{ width: "100%", height: "4px", background: "#e2e8f0", borderRadius: "2px", marginTop: "10px", overflow: "hidden" }}>
-                  <div style={{
-                    width: `${Math.min(100, Math.max(10, questions.length * 2))}%`,
-                    height: "100%",
-                    background: "#7c3aed",
-                    borderRadius: "2px"
-                  }} />
-                </div>
-              </div>
-
-              {/* Metric 3: Candidate Capacity & Enrolled Roster */}
-              <div
-                onClick={() => setShowCapacityModal(true)}
-                style={{
-                  background: "#f8fafc",
-                  border: "1px solid var(--border-subtle)",
-                  borderRadius: "8px",
-                  padding: "14px 16px",
-                  cursor: "pointer",
-                  transition: "all 0.15s ease"
-                }}
-                title="Click to view enrolled students, manage roster, and edit candidate capacity"
-              >
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
-                  <span style={{ fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.5px", color: "var(--text-muted)" }}>
-                    Candidate Capacity
-                  </span>
-                  <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                    <span style={{ fontSize: "11px", color: "var(--text-secondary)", fontWeight: "600", fontVariantNumeric: "tabular-nums" }}>
-                      {orgUsage?.candidates_count || 0} / {orgUsage?.max_candidates || 5000}
-                    </span>
-                    <span style={{ fontSize: "10px", color: "var(--accent-blue)", fontWeight: "700", textDecoration: "underline" }}>
-                      Manage Roster ↗
-                    </span>
-                  </div>
-                </div>
-                <div style={{ display: "flex", alignItems: "baseline", gap: "8px" }}>
-                  <span style={{ fontSize: "24px", fontWeight: "800", color: "#0f172a", fontVariantNumeric: "tabular-nums" }}>
-                    {orgUsage?.candidates_count || 0}
-                  </span>
-                  <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: "500" }}>
-                    Enrolled candidate seats (Click to view & edit)
-                  </span>
-                </div>
-                <div style={{ width: "100%", height: "4px", background: "#e2e8f0", borderRadius: "2px", marginTop: "10px", overflow: "hidden" }}>
-                  <div style={{
-                    width: `${Math.min(100, (((orgUsage?.candidates_count || 0) / (orgUsage?.max_candidates || 5000)) * 100))}%`,
-                    height: "100%",
-                    background: ((orgUsage?.candidates_count || 0) >= (orgUsage?.max_candidates || 5000)) ? "#ef4444" : "#059669",
-                    borderRadius: "2px",
-                    transition: "width 0.3s ease"
-                  }} />
-                </div>
-              </div>
-
-              {/* Metric 4: AI & Proctoring Attempts */}
-              <div style={{
-                background: "#f8fafc",
-                border: "1px solid var(--border-subtle)",
-                borderRadius: "8px",
-                padding: "14px 16px"
-              }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
-                  <span style={{ fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.5px", color: "var(--text-muted)" }}>
-                    AI Proctoring
-                  </span>
-                  <span style={{ fontSize: "11px", color: "var(--text-secondary)", fontWeight: "600", fontVariantNumeric: "tabular-nums" }}>
-                    {orgUsage?.proctoring_used || 0} / {orgUsage?.max_proctoring_attempts || 5}
-                  </span>
-                </div>
-                <div style={{ display: "flex", alignItems: "baseline", gap: "8px" }}>
-                  <span style={{ fontSize: "24px", fontWeight: "800", color: "#0f172a", fontVariantNumeric: "tabular-nums" }}>
-                    {orgUsage?.proctoring_used || 0}
-                  </span>
-                  <span style={{ fontSize: "12px", color: "var(--accent-blue)", fontWeight: "600" }}>
-                    Invigilated sessions
-                  </span>
-                </div>
-                <div style={{ width: "100%", height: "4px", background: "#e2e8f0", borderRadius: "2px", marginTop: "10px", overflow: "hidden" }}>
-                  <div style={{
-                    width: `${Math.min(100, (((orgUsage?.proctoring_used || 0) / (orgUsage?.max_proctoring_attempts || 5)) * 100))}%`,
-                    height: "100%",
-                    background: ((orgUsage?.proctoring_used || 0) >= (orgUsage?.max_proctoring_attempts || 5)) ? "#ef4444" : "#0891b2",
-                    borderRadius: "2px",
-                    transition: "width 0.3s ease"
-                  }} />
                 </div>
               </div>
             </div>

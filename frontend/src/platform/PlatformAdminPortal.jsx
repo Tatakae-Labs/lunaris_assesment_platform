@@ -9,6 +9,24 @@ import {
   MegaphoneIcon, MailIcon, PhoneIcon, PlusIcon, CrownIcon, SparklesIcon,
   FolderIcon, CodeIcon, ClockIcon, TrophyIcon, UserIcon
 } from "../shared/Icons";
+import { StatCards } from "@/components/application/dashboard/stat-cards";
+import { Button } from "@/components/base/buttons/button";
+import { Chip } from "@/components/base/badges/chip";
+import { SearchField } from "@/components/base/search-field/search-field";
+import { ThemeToggle } from "@/components/application/theme/theme-toggle";
+import {
+  RiAddLine,
+  RiBuilding2Line,
+  RiCoinsFill,
+  RiDatabase2Line,
+  RiFileList3Line,
+  RiFlashlightLine,
+  RiGroupFill,
+  RiLogoutBoxRLine,
+  RiRefreshLine,
+  RiShieldCheckLine,
+  RiTargetLine,
+} from "@remixicon/react";
 
 const SERVICE_DEFINITIONS = [
   {
@@ -766,21 +784,9 @@ export default function PlatformAdminPortal({ onExit, onLogout, currentUser }) {
   });
 
   return (
-    <div style={{ display: "flex", height: "100vh", maxHeight: "100vh", width: "100vw", overflow: "hidden", background: "#f8fafc", color: "#0f172a", fontFamily: "system-ui, -apple-system, sans-serif" }}>
-      {/* ── HIGH-END SIDEBAR (PURE WHITE THEME) ───────────────────────── */}
-      <aside style={{
-        width: "260px",
-        height: "100vh",
-        maxHeight: "100vh",
-        overflowY: "auto",
-        overflowX: "hidden",
-        background: "#ffffff",
-        color: "#0f172a",
-        borderRight: "1px solid #e2e8f0",
-        display: "flex",
-        flexDirection: "column",
-        flexShrink: 0
-      }}>
+    <div className="flex h-screen max-h-screen w-screen overflow-hidden bg-background-full text-text-primary">
+      {/* ── BOARDUI SIDEBAR ───────────────────────── */}
+      <aside className="w-[260px] h-screen max-h-screen overflow-y-auto overflow-x-hidden bg-background-primary-default text-text-primary border-r border-separator-border flex flex-col shrink-0">
         {/* Brand Header */}
         <div style={{ padding: "24px 20px 20px 20px", borderBottom: "1px solid #f1f5f9" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
@@ -912,20 +918,9 @@ export default function PlatformAdminPortal({ onExit, onLogout, currentUser }) {
       {/* ── MAIN CONTENT CONTAINER ────────────────────────────────────────── */}
       <div style={{ flex: 1, display: "flex", flexDirection: "column", minWidth: 0, height: "100vh", maxHeight: "100vh", overflow: "hidden" }}>
         {/* Top Header */}
-        <header style={{
-          height: "64px",
-          flexShrink: 0,
-          background: "#ffffff",
-          borderBottom: "1px solid #e2e8f0",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          padding: "0 32px",
-          top: 0,
-          zIndex: 40
-        }}>
+        <header className="h-16 shrink-0 bg-background-primary-default border-b border-separator-border flex items-center justify-between px-8 z-40">
           <div>
-            <div style={{ fontSize: "16px", fontWeight: "800", color: "#0f172a" }}>
+            <div className="text-headline-semibold text-text-primary">
               {activeView === "organizations" && "Tenant Organizations & Services Master Control"}
               {activeView === "analytics" && "Platform Executive Analytics & Growth Telemetry"}
               {activeView === "exam_stats" && "CBT Examination Engine & Item Statistics"}
@@ -935,52 +930,36 @@ export default function PlatformAdminPortal({ onExit, onLogout, currentUser }) {
               {activeView === "admin_team" && "Administration Team & Role-Based Access Control (RBAC)"}
               {activeView === "public_site" && "Public Website CMS, Announcement Banner & Live Settings"}
             </div>
-            <div style={{ fontSize: "11px", color: "#64748b", display: "flex", alignItems: "center", gap: "8px" }}>
-              <span>User: <strong>{currentUser?.email || "superadmin@lunaris.com"}</strong></span>
+            <div className="text-caption-1-medium text-text-secondary flex items-center gap-2 mt-0.5">
+              <span>User: <strong className="text-text-primary">{currentUser?.email || "superadmin@lunaris.com"}</strong></span>
               <span>•</span>
-              <span style={{
-                padding: "2px 8px",
-                borderRadius: "12px",
-                fontSize: "10px",
-                fontWeight: "800",
-                background: isMainSuperAdmin ? "#fef3c7" : "#eff6ff",
-                color: isMainSuperAdmin ? "#92400e" : "#1d4ed8",
-                border: isMainSuperAdmin ? "1px solid #fde68a" : "1px solid #bfdbfe"
-              }}>
+              <Chip variant="caption" color={isMainSuperAdmin ? "yellow" : "blue"}>
                 {isMainSuperAdmin ? "Main Super Admin (Sole Owner)" : `${currentAdminRole.replace("_", " ").toUpperCase()}`}
-              </span>
+              </Chip>
             </div>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <button
+          <div className="flex items-center gap-2.5">
+            <ThemeToggle />
+            <Button
               type="button"
-              className="btn-secondary"
+              variant="secondary"
+              size="small"
+              leadingIcon={RiRefreshLine}
               onClick={loadViewData}
-              style={{ fontSize: "12px", padding: "6px 12px", display: "flex", alignItems: "center", gap: "6px" }}
             >
-              <RefreshIcon size={13} /> Refresh
-            </button>
-            <button
+              Refresh
+            </Button>
+            <Button
               type="button"
+              variant="danger"
+              size="small"
+              leadingIcon={RiLogoutBoxRLine}
               onClick={() => onLogout ? onLogout() : onExit()}
-              style={{
-                padding: "6px 14px",
-                background: "#fef2f2",
-                color: "#dc2626",
-                border: "1px solid #fecaca",
-                borderRadius: "6px",
-                fontSize: "12px",
-                fontWeight: "700",
-                cursor: "pointer",
-                display: "flex",
-                alignItems: "center",
-                gap: "6px"
-              }}
               title="Sign out of administration portal"
             >
-              <LogOutIcon size={14} /> Logout
-            </button>
+              Logout
+            </Button>
           </div>
         </header>
 
@@ -1010,65 +989,49 @@ export default function PlatformAdminPortal({ onExit, onLogout, currentUser }) {
         {/* VIEW 1: ORGANIZATIONS & SERVICES                                    */}
         {/* ─────────────────────────────────────────────────────────────────── */}
         {activeView === "organizations" && (
-          <div style={{ padding: "28px 32px" }}>
+          <div className="p-7 md:p-8 flex flex-col gap-5">
             {/* Header with Search and New Org CTA */}
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px", flexWrap: "wrap", gap: "12px" }}>
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h2 style={{ fontSize: "22px", fontWeight: "800", color: "#0f172a" }}>Customer Tenant Organizations</h2>
-                <p style={{ fontSize: "13px", color: "#64748b", marginTop: "2px" }}>
+                <h2 className="text-title-1-medium text-text-primary m-0">Customer Tenant Organizations</h2>
+                <p className="text-body-regular text-text-secondary mt-0.5">
                   Selectively allow or revoke individual services (AI Studio, Live Proctoring, Quick Quiz) and property systems per tenant.
                 </p>
               </div>
 
-              <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-                <input
-                  type="text"
+              <div className="flex flex-wrap items-center gap-2.5">
+                <SearchField
+                  aria-label="Filter organizations"
                   placeholder="Filter orgs, slugs, owners..."
                   value={orgSearch}
-                  onChange={(e) => setOrgSearch(e.target.value)}
-                  style={{
-                    padding: "8px 14px",
-                    borderRadius: "6px",
-                    border: "1px solid #cbd5e1",
-                    fontSize: "13px",
-                    width: "240px",
-                    background: "#ffffff"
-                  }}
+                  onChange={setOrgSearch}
+                  size="small"
+                  className="w-60"
                 />
                 <select
                   value={planFilter}
                   onChange={(e) => setPlanFilter(e.target.value)}
-                  style={{ padding: "8px 12px", borderRadius: "6px", border: "1px solid #cbd5e1", fontSize: "13px", background: "#ffffff" }}
+                  className="h-8 rounded-lg border border-border-button-default bg-background-primary-default px-3 text-body-medium text-text-primary"
                 >
                   <option value="all">All Plans</option>
                   <option value="free">Free Starter</option>
                   <option value="creator_pro">Creator Pro</option>
                   <option value="institution">Institution</option>
                 </select>
-                <button
+                <Button
                   type="button"
+                  variant="primary"
+                  size="small"
+                  leadingIcon={RiAddLine}
                   onClick={() => setShowCreateOrgModal(true)}
-                  style={{
-                    padding: "8px 16px",
-                    background: "#2563eb",
-                    color: "#ffffff",
-                    border: "none",
-                    borderRadius: "6px",
-                    fontSize: "13px",
-                    fontWeight: "700",
-                    cursor: "pointer",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "6px"
-                  }}
                 >
-                  <span>＋</span> Provision Organization
-                </button>
+                  Provision Organization
+                </Button>
               </div>
             </div>
 
             {/* Organizations Grid / Table */}
-            <div style={{ background: "#ffffff", borderRadius: "10px", border: "1px solid #e2e8f0", overflow: "hidden", boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}>
+            <div className="rounded-3xl border border-border-button-default bg-background-primary-default overflow-hidden">
               <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left" }}>
                 <thead>
                   <tr style={{ background: "#f8fafc", borderBottom: "1px solid #e2e8f0" }}>
@@ -1591,57 +1554,56 @@ export default function PlatformAdminPortal({ onExit, onLogout, currentUser }) {
         {/* VIEW 2: EXECUTIVE ANALYTICS                                         */}
         {/* ─────────────────────────────────────────────────────────────────── */}
         {activeView === "analytics" && (
-          <div style={{ padding: "28px 32px" }}>
-            <div style={{ marginBottom: "24px" }}>
-              <h2 style={{ fontSize: "22px", fontWeight: "800", color: "#0f172a" }}>Platform Executive Analytics</h2>
-              <p style={{ fontSize: "13px", color: "#64748b" }}>
+          <div className="p-7 md:p-8 flex flex-col gap-6">
+            <div>
+              <h2 className="text-title-1-medium text-text-primary m-0">Platform Executive Analytics</h2>
+              <p className="text-body-regular text-text-secondary mt-0.5">
                 Real-time telemetry across multi-tenant compute, proctoring AI, and financial recurring revenue.
               </p>
             </div>
 
-            {/* KPI Cards */}
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "18px", marginBottom: "28px" }}>
-              <div style={{ background: "#ffffff", padding: "20px", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
-                <span style={{ fontSize: "11px", fontWeight: "700", color: "#64748b", textTransform: "uppercase" }}>Monthly Run Rate (MRR)</span>
-                <div style={{ fontSize: "32px", fontWeight: "900", color: "#2563eb", marginTop: "6px" }}>
-                  ₹{(analytics?.financials?.mrr_inr ?? 0).toLocaleString()}
-                </div>
-                <div style={{ fontSize: "11px", color: "#10b981", fontWeight: "600", marginTop: "4px" }}>
-                  ↑ Estimated ARR: ₹{(analytics?.financials?.arr_inr ?? 0).toLocaleString()}
-                </div>
-              </div>
-
-              <div style={{ background: "#ffffff", padding: "20px", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
-                <span style={{ fontSize: "11px", fontWeight: "700", color: "#64748b", textTransform: "uppercase" }}>Active Customer Orgs</span>
-                <div style={{ fontSize: "32px", fontWeight: "900", color: "#059669", marginTop: "6px" }}>
-                  {analytics?.organizations?.active ?? 0}
-                  <span style={{ fontSize: "14px", color: "#94a3b8", fontWeight: "500" }}>/{analytics?.organizations?.total ?? 0}</span>
-                </div>
-                <div style={{ fontSize: "11px", color: "#64748b", marginTop: "4px" }}>
-                  Suspended: {analytics?.organizations?.suspended ?? 0}
-                </div>
-              </div>
-
-              <div style={{ background: "#ffffff", padding: "20px", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
-                <span style={{ fontSize: "11px", fontWeight: "700", color: "#64748b", textTransform: "uppercase" }}>Candidate Exam Attempts</span>
-                <div style={{ fontSize: "32px", fontWeight: "900", color: "#7c3aed", marginTop: "6px" }}>
-                  {analytics?.candidates_and_attempts?.total_attempts ?? 0}
-                </div>
-                <div style={{ fontSize: "11px", color: "#10b981", fontWeight: "600", marginTop: "4px" }}>
-                  Completion: {analytics?.candidates_and_attempts?.completion_rate ?? 100}%
-                </div>
-              </div>
-
-              <div style={{ background: "#ffffff", padding: "20px", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
-                <span style={{ fontSize: "11px", fontWeight: "700", color: "#64748b", textTransform: "uppercase" }}>AI Integrity Telemetry</span>
-                <div style={{ fontSize: "32px", fontWeight: "900", color: "#0f172a", marginTop: "6px" }}>
-                  {analytics?.integrity_and_proctoring?.total_violations_logged ?? 0}
-                </div>
-                <div style={{ fontSize: "11px", color: "#64748b", marginTop: "4px" }}>
-                  Evidence Snapshots: {analytics?.integrity_and_proctoring?.evidence_snapshots ?? 0}
-                </div>
-              </div>
-            </div>
+            {/* BoardUI KPI StatCards */}
+            <StatCards
+              variant="footer"
+              stats={[
+                {
+                  icon: RiCoinsFill,
+                  label: "Monthly Run Rate (MRR)",
+                  value: `₹${(analytics?.financials?.mrr_inr ?? 0).toLocaleString()}`,
+                  delta: `ARR ₹${(analytics?.financials?.arr_inr ?? 0).toLocaleString()}`,
+                  deltaColor: "lime",
+                  tone: "blue",
+                  caption: "Estimated annualized",
+                },
+                {
+                  icon: RiBuilding2Line,
+                  label: "Active Customer Orgs",
+                  value: `${analytics?.organizations?.active ?? 0}/${analytics?.organizations?.total ?? 0}`,
+                  delta: `${analytics?.organizations?.suspended ?? 0} suspended`,
+                  deltaColor: (analytics?.organizations?.suspended ?? 0) > 0 ? "rose" : "lime",
+                  tone: "emerald",
+                  caption: "Tenant workspaces",
+                },
+                {
+                  icon: RiGroupFill,
+                  label: "Candidate Exam Attempts",
+                  value: String(analytics?.candidates_and_attempts?.total_attempts ?? 0),
+                  delta: `${analytics?.candidates_and_attempts?.completion_rate ?? 100}%`,
+                  deltaColor: "lime",
+                  tone: "purple",
+                  caption: "Completion rate",
+                },
+                {
+                  icon: RiShieldCheckLine,
+                  label: "AI Integrity Telemetry",
+                  value: String(analytics?.integrity_and_proctoring?.total_violations_logged ?? 0),
+                  delta: `${analytics?.integrity_and_proctoring?.evidence_snapshots ?? 0} snapshots`,
+                  deltaColor: "neutral",
+                  tone: "orange",
+                  caption: "Violations logged",
+                },
+              ]}
+            />
 
             {/* Architecture Details */}
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px" }}>
@@ -1685,40 +1647,55 @@ export default function PlatformAdminPortal({ onExit, onLogout, currentUser }) {
         {/* VIEW 3: EXAM STATISTICS & CBT ASSESSMENTS                                   */}
         {/* ─────────────────────────────────────────────────────────────────── */}
         {activeView === "exam_stats" && (
-          <div style={{ padding: "28px 32px" }}>
-            <div style={{ marginBottom: "24px" }}>
-              <h2 style={{ fontSize: "22px", fontWeight: "800", color: "#0f172a" }}>CBT Examination Statistics & Telemetry</h2>
-              <p style={{ fontSize: "13px", color: "#64748b" }}>
+          <div className="p-7 md:p-8 flex flex-col gap-6">
+            <div>
+              <h2 className="text-title-1-medium text-text-primary m-0">CBT Examination Statistics & Telemetry</h2>
+              <p className="text-body-regular text-text-secondary mt-0.5">
                 Deep breakdown of Computer-Based Assessments, Quick Quiz arenas, and question banks authored across institutions.
               </p>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "16px", marginBottom: "28px" }}>
-              <div style={{ background: "#ffffff", padding: "20px", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
-                <span style={{ fontSize: "11px", fontWeight: "700", color: "#64748b" }}>PROCTORED CBT ASSESSMENTS</span>
-                <div style={{ fontSize: "30px", fontWeight: "900", color: "#2563eb", marginTop: "4px" }}>
-                  {analytics?.exams_and_questions?.nta_cbt_exams ?? 0}
-                </div>
-              </div>
-              <div style={{ background: "#ffffff", padding: "20px", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
-                <span style={{ fontSize: "11px", fontWeight: "700", color: "#64748b" }}>QUICK QUIZ ARENAS</span>
-                <div style={{ fontSize: "30px", fontWeight: "900", color: "#d97706", marginTop: "4px" }}>
-                  {analytics?.exams_and_questions?.quick_quiz_arenas ?? 0}
-                </div>
-              </div>
-              <div style={{ background: "#ffffff", padding: "20px", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
-                <span style={{ fontSize: "11px", fontWeight: "700", color: "#64748b" }}>STANDARD PRACTICE</span>
-                <div style={{ fontSize: "30px", fontWeight: "900", color: "#059669", marginTop: "4px" }}>
-                  {analytics?.exams_and_questions?.standard_practice ?? 0}
-                </div>
-              </div>
-              <div style={{ background: "#ffffff", padding: "20px", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
-                <span style={{ fontSize: "11px", fontWeight: "700", color: "#64748b" }}>QUESTIONS AUTHORED</span>
-                <div style={{ fontSize: "30px", fontWeight: "900", color: "#7c3aed", marginTop: "4px" }}>
-                  {analytics?.exams_and_questions?.total_questions_authored ?? 0}
-                </div>
-              </div>
-            </div>
+            <StatCards
+              variant="footer"
+              stats={[
+                {
+                  icon: RiShieldCheckLine,
+                  label: "Proctored CBT Assessments",
+                  value: String(analytics?.exams_and_questions?.nta_cbt_exams ?? 0),
+                  delta: "High-stakes",
+                  deltaColor: "lime",
+                  tone: "blue",
+                  caption: "AI invigilated",
+                },
+                {
+                  icon: RiFlashlightLine,
+                  label: "Quick Quiz Arenas",
+                  value: String(analytics?.exams_and_questions?.quick_quiz_arenas ?? 0),
+                  delta: "Multiplayer",
+                  deltaColor: "neutral",
+                  tone: "orange",
+                  caption: "Live leaderboard",
+                },
+                {
+                  icon: RiTargetLine,
+                  label: "Standard Practice",
+                  value: String(analytics?.exams_and_questions?.standard_practice ?? 0),
+                  delta: "Self-paced",
+                  deltaColor: "lime",
+                  tone: "emerald",
+                  caption: "Practice modules",
+                },
+                {
+                  icon: RiDatabase2Line,
+                  label: "Questions Authored",
+                  value: String(analytics?.exams_and_questions?.total_questions_authored ?? 0),
+                  delta: "Item bank",
+                  deltaColor: "neutral",
+                  tone: "purple",
+                  caption: "Across all orgs",
+                },
+              ]}
+            />
 
             {/* Organizations Exam Breakdown Card */}
             <div style={{ background: "#ffffff", padding: "24px", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
