@@ -147,7 +147,7 @@ export default function PublicWebsite({
         const cleanJoin = joinParam.trim().toUpperCase();
         setAuthInviteCode(cleanJoin);
         setRegMode("join_org");
-        setShowAuthModal(true);
+        setActiveTab("signup");
       }
     } catch (e) {
       console.warn("Error reading URL search params:", e);
